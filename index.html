@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meus Remédios</title>
+  <meta name="description" content="Acompanhamento diário dos remédios, com leitura em voz alta.">
+  <meta name="theme-color" content="#2457d6">
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icones/icone-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icones/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Remédios">
+
+  <!-- Fonte feita para quem tem baixa visão -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/src/estilo.css">
+</head>
+<body>
+  <header class="topo"><div class="conteudo">
+    <h1>Meus Remédios<small id="data-hoje"></small></h1>
+    <div class="topo-botoes">
+      <button id="letra" aria-label="Aumentar ou diminuir as letras">A+</button>
+      <button id="modo"></button>
+    </div>
+  </div></header>
+
+  <!-- Paciente -->
+  <main class="conteudo" id="paciente">
+    <nav class="abas" role="tablist">
+      <button role="tab" id="aba-hoje" aria-selected="true">Rotina de hoje</button>
+      <button role="tab" id="aba-progresso" aria-selected="false">Meu progresso</button>
+    </nav>
+    <section id="v-hoje">
+      <div class="linha"><button class="prim larga" id="ouvir"></button></div>
+      <div class="filtros" id="filtros"></div>
+      <div class="lista" id="lista"></div>
+    </section>
+    <section id="v-progresso" hidden></section>
+  </main>
+
+  <!-- Cuidador -->
+  <main class="conteudo" id="cuidador" hidden></main>
+
+  <!-- Senha -->
+  <div class="fundo" id="senha" hidden>
+    <form class="caixa" id="senha-form">
+      <h2>Área do cuidador</h2>
+      <p>Digite a senha para registrar ou alterar os remédios.</p>
+      <label for="senha-in">Senha</label>
+      <input id="senha-in" type="password" inputmode="numeric" autocomplete="off" maxlength="8">
+      <p class="erro" id="senha-erro"></p>
+      <p class="nota">Senha inicial: 1234. Troque em Configurações, na área do cuidador.</p>
+      <div class="linha">
+        <button class="prim" type="submit">Entrar</button>
+        <button class="sec" type="button" id="senha-cancelar">Cancelar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Lembrete -->
+  <div class="fundo" id="alerta" hidden>
+    <div class="caixa alerta" id="alerta-caixa" role="alertdialog" aria-live="assertive"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <noscript>Ative o JavaScript para usar o Meus Remédios.</noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -150,3 +150,13 @@ a tela do cuidador atualiza sozinha.
 ### Ideias para depois
 Histórico dos dias anteriores para o cuidador · remédios que não são diários (dia sim, dia não) ·
 data de fim do tratamento · controle de estoque ("faltam 5 comprimidos") · vários cuidadores por paciente.
+
+---
+
+## Logo do PET-Saúde
+
+- Arquivos em `public/logos/`: `pet-saude-cor.png` (fundo claro) e `pet-saude-branco.png` (fundo escuro).
+  O app troca entre os dois automaticamente conforme o tema do aparelho.
+- Aparece no **rodapé** (fim de todas as telas) e na **tela de abertura** (cerca de 1 segundo ao abrir o app; toque para pular).
+- Para mudar o tempo da abertura, ou desligá-la, altere `DURACAO_ABERTURA` em `src/main.js` (`0` desliga).
+- Se receber o logo oficial em SVG ou PNG de alta resolução, basta substituir os dois arquivos mantendo os mesmos nomes.

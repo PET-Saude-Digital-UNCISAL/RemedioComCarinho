@@ -128,6 +128,25 @@ label.check input { width: 26px; min-height: 26px; flex: none; }
 .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--tinta); color: var(--fundo); padding: 12px 20px; border-radius: 14px; font-weight: 700; z-index: 10; max-width: calc(100% - 28px); }
 .toast[hidden] { display: none; }
 
+/* ---------- rodapé com o logo do PET-Saúde ---------- */
+.rodape { background: var(--suave); border-top: 1.5px solid var(--borda); text-align: center; padding: 28px 0 40px; margin-top: 10px; }
+.rodape p { margin: 0; }
+.rodape-titulo { font-weight: 700; font-size: 1.05rem; }
+.rodape-desc { color: var(--mute); font-size: .9rem; margin-top: 4px !important; }
+.rodape hr { border: 0; border-top: 1px solid var(--borda); margin: 20px auto; max-width: 520px; }
+.rodape-de { color: var(--mute); font-size: .85rem; margin-bottom: 8px !important; }
+.logo { display: block; width: min(220px, 70vw); height: auto; margin: 0 auto 14px; }
+.logo-branco { display: none; }
+@media (prefers-color-scheme: dark) { .logo-cor { display: none; } .logo-branco { display: block; } }
+
+/* ---------- tela de abertura ---------- */
+.abertura { position: fixed; inset: 0; z-index: 20; background: var(--fundo); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 24px; text-align: center; transition: opacity .35s; cursor: pointer; }
+.abertura p { margin: 0; }
+.abertura-icone { width: 96px; height: 96px; border-radius: 22px; }
+.abertura-nome { font-size: 1.8rem; font-weight: 700; color: var(--azul); margin: 12px 0 36px !important; }
+.abertura .logo { width: min(240px, 72vw); margin-bottom: 0; }
+.abertura.saindo { opacity: 0; pointer-events: none; }
+
 /* ---------- telas largas (tablet deitado e computador) ---------- */
 @media (min-width: 900px) {
   .conteudo { max-width: 1120px; }
@@ -148,7 +167,7 @@ label.check input { width: 26px; min-height: 26px; flex: none; }
   .abas button { padding: 0 8px; font-size: .95rem; }
 }
 
-@media (prefers-reduced-motion: reduce) { .alerta { animation: none; } .barra i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .alerta { animation: none; } .barra i { transition: none; } .abertura { transition: none; } }
 @media (max-width: 600px) {
   html { font-size: 17px; } html.letra-grande { font-size: 20px; }
   .filtros { gap: 6px; } .filtros button { font-size: .9rem; flex-direction: column; gap: 2px; padding: 6px 2px; min-height: 58px; }

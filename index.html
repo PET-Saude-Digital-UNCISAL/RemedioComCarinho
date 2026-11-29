@@ -22,6 +22,15 @@
   <link rel="stylesheet" href="/src/estilo.css">
 </head>
 <body>
+  <!-- Tela de abertura: aparece por ~1 segundo ao abrir o app (toque para pular) -->
+  <div class="abertura" id="abertura" aria-hidden="true">
+    <img class="abertura-icone" src="/icones/icone-192.png" width="96" height="96" alt="">
+    <p class="abertura-nome">Meus Remédios</p>
+    <p class="rodape-de">Um projeto de</p>
+    <img class="logo logo-cor" src="/logos/pet-saude-cor.png" width="444" height="115" alt="">
+    <img class="logo logo-branco" src="/logos/pet-saude-branco.png" width="444" height="115" alt="">
+  </div>
+
   <header class="topo"><div class="conteudo">
     <h1>Meus Remédios<small id="data-hoje"></small></h1>
     <div class="topo-botoes">
@@ -46,6 +55,21 @@
 
   <!-- Cuidador -->
   <main class="conteudo" id="cuidador" hidden></main>
+
+  <!-- Rodapé (aparece em todas as telas, no fim da página) -->
+  <footer class="rodape">
+    <div class="conteudo">
+      <p class="rodape-titulo">Meus Remédios</p>
+      <p class="rodape-desc">Acompanhamento diário dos remédios, com leitura em voz alta.</p>
+      <hr>
+      <p class="rodape-de">Um projeto de</p>
+      <img class="logo logo-cor" src="/logos/pet-saude-cor.png" width="444" height="115"
+           alt="PET-Saúde Informação e Saúde Digital">
+      <img class="logo logo-branco" src="/logos/pet-saude-branco.png" width="444" height="115"
+           alt="PET-Saúde Informação e Saúde Digital">
+      <p class="rodape-desc">Desenvolvido para pacientes e cuidadores.</p>
+    </div>
+  </footer>
 
   <!-- Senha -->
   <div class="fundo" id="senha" hidden>

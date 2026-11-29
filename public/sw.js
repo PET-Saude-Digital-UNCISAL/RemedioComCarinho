@@ -3,8 +3,9 @@
 // Sempre que publicar uma versão nova, aumente o número abaixo
 // para os aparelhos baixarem os arquivos novos.
 // ============================================================
-const VERSAO = 'meus-remedios-v1';
-const ESSENCIAIS = ['/', '/index.html', '/manifest.webmanifest', '/icones/icone-192.png', '/icones/icone-512.png'];
+const VERSAO = 'meus-remedios-v2';
+const ESSENCIAIS = ['/', '/index.html', '/manifest.webmanifest', '/icones/icone-192.png', '/icones/icone-512.png',
+  '/logos/pet-saude-cor.png', '/logos/pet-saude-branco.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ESSENCIAIS)).then(() => self.skipWaiting()));

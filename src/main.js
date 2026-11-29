@@ -136,12 +136,32 @@ function registrarServiceWorker() {
 }
 
 // ---------- início ----------
+// ---------- tela de abertura ----------
+const DURACAO_ABERTURA = 1000; // ms; mude para 0 para desligar
+function fecharAbertura() {
+  const el = $('#abertura');
+  if (!el || el.classList.contains('saindo')) return Promise.resolve();
+  el.classList.add('saindo');
+  return new Promise(ok => setTimeout(() => { el.remove(); ok(); }, 400));
+}
+
 async function iniciarApp() {
+  const inicio = performance.now();
+  const abertura = $('#abertura');
+  let pulou = false;
+  if (abertura) abertura.onclick = () => { pulou = true; fecharAbertura(); };
+
   await dados.iniciar();
   ligarEventos();
   await atualizarEstrelaDeHoje();
   render();
-  lembrete.verificar();
+
+  // espera completar o tempo mínimo da abertura (ou o toque para pular)
+  const falta = DURACAO_ABERTURA - (performance.now() - inicio);
+  if (!pulou && falta > 0) await new Promise(ok => setTimeout(ok, falta));
+  await fecharAbertura();
+
+  lembrete.verificar(); // depois da abertura, para o alerta não ficar escondido
   setInterval(ciclo, 30000);
   registrarServiceWorker();
 }
